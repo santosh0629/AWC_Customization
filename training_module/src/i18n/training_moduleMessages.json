@@ -1,0 +1,19 @@
+{
+    "header": "Header",
+    "body": "Body",
+    "footer": "Footer",
+    "checkBoxName": "Enable the OK button in footer",
+    "save": "Ok",
+    "textValue": "Contents here",
+    "custom_commandTitle": "Update Propertie",
+    "custom_commandDescription": "This command updates the properties on the selected object",
+    "upPanelTitle": "Update Properties",
+    "upSuccessMessage": "Properties updated successfully",
+    "training_locationHeaderTitle": "training_location",
+    "training_locationBrowserTitle": "training_location",
+    "training_locationBrowserSubTitle": "training_location",
+    "training_sublocationTitle": "training_sublocation",
+    "training_sublocationChartTitle": "training_sublocation",
+    "ClaimMultipleTasksTitle": "Claim Multiple Tasks",
+    "ClaimMultipleTasksDescription": "This command is used to claim Multiple tasks"
+}

@@ -1,0 +1,35 @@
+{
+    "training_location": {
+        "data": {
+            "browserTitle": {
+                "source": "/i18n/training_moduleMessages",
+                "key": "training_locationBrowserTitle"
+            },
+            "browserSubTitle": {
+                "source": "/i18n/training_moduleMessages",
+                "key": "training_locationBrowserSubTitle"
+            },
+            "headerTitle": {
+                "source": "/i18n/training_moduleMessages",
+                "key": "training_locationHeaderTitle"
+            }
+        },
+        "view": "AwSearchLocation",
+        "parent": "root"
+    },
+    "training_sublocation": {
+        "data": {
+            "priority": 0,
+            "label": {
+                "source": "/i18n/training_moduleMessages",
+                "key": "training_sublocationTitle"
+            }
+        },
+        "params": {
+            "filter": null
+        },
+        "parent": "training_location",
+        "view": "training_sublocationPage",
+        "url": "/training_sublocation"
+    }
+}

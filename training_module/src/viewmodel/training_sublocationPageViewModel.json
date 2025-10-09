@@ -1,0 +1,30 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "_provider": {
+            "breadcrumbConfig": {
+                "vm" : "AwSearchBreadcrumb"
+            },
+            "priority": 0,
+            "label": {
+                "source": "/i18n/training_moduleMessages",
+                "key": "training_sublocationTitle"
+            },
+            "clientScopeURI": "Awp0SearchResults",
+            "nameToken": "training_sublocation",
+            "context": {
+                "search": {
+                    "provider": "Awp0FullTextSearchProvider",
+                    "criteria": {
+                        "searchString" : "hdd"
+                    },
+                    "chartTitle": {
+                        "source": "/i18n/training_moduleMessages",
+                        "key": "training_sublocationChartTitle"
+                    }
+                }
+            },
+            "viewBase": "training_sublocation"
+        }
+    }
+}

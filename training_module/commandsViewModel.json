@@ -1,0 +1,148 @@
+{
+    "commands": {
+        "custom_command": {
+            "iconId": "cmdUpdate",
+            "title": "{{i18n.custom_commandTitle}}",
+            "description": "{{i18n.custom_commandDescription}}"
+        },
+        "ClaimMultipleTasks": {
+            "iconId": "cmdClaimTask",
+            "title": "{{i18n.ClaimMultipleTasksTitle}}",
+            "description": "{{i18n.ClaimMultipleTasksDescription}}"
+        }
+    },
+    "commandHandlers": {
+        "custom_commandHandler": {
+            "id": "custom_command",
+            "action": "activatecustom_command",
+            "activeWhen": true,
+            "visibleWhen": {
+                "condition": "conditions.isItemRevision"
+            }
+        },
+        "ClaimMultipleTasksHandler": {
+            "id": "ClaimMultipleTasks",
+            "action": "activateClaimMultipleTasks",
+            "activeWhen": true,
+            "visibleWhen": {
+                "condition": "conditions.isEPMTask"
+            }
+        }
+    },
+    "commandPlacements": {
+        "custom_commandPlacement": {
+            "id": "custom_command",
+            "uiAnchor": "aw_rightWall",
+            "priority": 600
+        },
+        "custom_commandPlacement_workarea": {
+            "id": "custom_command",
+            "priority": 200,
+            "parentGroupId": "Awp0MoreGroup"
+        },
+        "ClaimMultipleTasksPlacement": {
+            "id": "ClaimMultipleTasks",
+            "uiAnchor": "aw_rightWall",
+            "priority": 600,
+            "parentGroupId": "Awp0ManageGroup"
+        }
+    },
+    "actions": {
+        "activatecustom_command": {
+            "actionType": "activateCommandPanel",
+            "inputData": {
+                "commandId": "UpdateProperties",
+                "location": "aw_toolsAndInfo",
+                "config": {
+                    "isPinUnpinEnabled": true
+                }
+            }
+        },
+        "activateClaimMultipleTasks": {
+            "actionType": "TcSoaService",
+            "serviceName": "Workflow-2014-06-Workflow",
+            "method": "performAction3",
+            "inputData": {
+                "input": "{{function:buildClaimInputs}}"
+            },
+            "deps": "js/ClaimMultipleTasksService",
+            "events": {
+                "success": [
+                {
+                    "name": "primaryWorkarea.reset",
+                    "condition": "!commandContext.openedObject"
+                },
+                {
+                    "condition": "commandContext.openedObject",
+                    "name": "cdm.relatedModified",
+                    "eventData": {
+                    "refreshLocationFlag": true,
+                    "relatedModified": [
+                        "{{commandContext.openedObject}}"
+                    ]
+                    }
+                }
+                ],
+                "failure": [
+                {
+                    "name": "primaryWorkarea.reset",
+                    "condition": "!commandContext.openedObject"
+                },
+                {
+                    "condition": "commandContext.openedObject",
+                    "name": "cdm.relatedModified",
+                    "eventData": {
+                    "refreshLocationFlag": true,
+                    "relatedModified": [
+                        "{{commandContext.openedObject}}"
+                    ]
+                    }
+                }
+                ]
+            },
+            "actionMessages": {
+                "failure": [
+                {
+                    "message": "inboxServerError"
+                }
+                ]
+            }
+        }
+    },
+    "conditions": {
+        "isItemRevision": {
+            "expression": "ctx.selected.type === 'ItemRevision'"
+        },
+        "isEPMTask": {
+            "expression": "commandContext.selectionData.value.selected.length > 1 && ( commandContext.selectionData.value.selected[0].modelType.typeHierarchyArray.indexOf('Signoff') > -1 || commandContext.selectionData.value.selected[0].modelType.typeHierarchyArray.indexOf('EPMTask') > -1)"
+        }
+    },
+    "i18n": {
+        "custom_commandTitle": [
+            "training_moduleMessages"
+        ],
+        "custom_commandDescription": [
+            "training_moduleMessages"
+        ],
+        "ClaimMultipleTasksTitle": [
+            "training_moduleMessages"
+        ],
+        "ClaimMultipleTasksDescription": [
+            "training_moduleMessages"
+        ]
+    },
+    "messages": {
+      "inboxServerError": {
+            "messageType": "ERROR",
+            "messageText": "Unable to claim the selected tasks. Please try again or contact your administrator."
+        }
+    },
+    "functions": {
+        "buildClaimInputs":{
+            "functionName": "buildClaimInputs",
+            "parameters": [
+                "{{commandContext.selectionData.value.selected}}"
+            ]
+        }
+    }
+}
