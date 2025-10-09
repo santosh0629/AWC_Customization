@@ -1,0 +1,99 @@
+{
+    "schemaVersion": "1.0.0",
+    "data": {
+        "nameProp":{
+            "displayName": "Name",
+            "type": "STRING",
+            "isRequired": true,
+            "isEditable": "true",
+            "dbValue": "",
+            "displayValue": "",
+            "labelPosition": "PROPERTY_LABEL_AT_TOP"
+
+        },
+        "descProp":{
+            "displayName": "Description",
+            "type": "STRING",
+            "isRequired": false,
+            "isEditable": "true",
+            "dbValue": "",
+            "displayValue": "",
+            "labelPosition": "PROPERTY_LABEL_AT_TOP"
+
+        }
+
+    },
+    "actions": {
+        "UpdateAction": {
+            "actionType": "TcSoaService",
+            "serviceName": "Core-2010-09-DataManagement",
+            "method": "setProperties",
+            "inputData": {
+                "info": [
+                    {
+                        "object": "{{ctx.selected}}",
+                        "timestamp": "",
+                        "vecNameVal": [
+                            {
+                                "name": "object_name",
+                                "values": ["{{data.nameProp.dbValue}}"]
+                            },
+                            {
+                                "name": "object_desc",
+                                "values": ["{{data.descProp.dbValue}}"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            "outputData":{
+                "soaResponse":""
+            },
+            "actionMessages":{
+                "success": [
+                    {
+                        "message": "upSuccessMessage"
+                    }
+                ]
+            },
+            "events":{
+                "success": [
+                    {
+                        "name": "complete",
+                        "eventData":{
+                            "source": "toolAndInfoPanel"
+                        }
+                    }
+                ]
+            }
+        },
+        "DisableButtonAction": {
+            "actionType": "JSFunction",
+            "method": "DisableButton",
+            "inputData" :{},
+            "deps": "js/UpdateProperties"
+        }
+    },
+    "dataProviders": {
+
+    },
+    "onEvent": [],
+    "i18n": {
+        "upPanelTitile": ["training_moduleMessages"],
+        "upSuccessMessage": ["training_moduleMessages"]
+    },
+    "conditions": {
+        "showUpdateBtn": {
+            "expression": "data.nameProp.dbValue != ''"
+        },
+        "disableButton": {
+            "expression": "ctx.ButtonClicked !== true"
+        }
+    },
+    "messages": {
+        "upSuccessMessage": {
+            "messageType": "INFO",
+            "messageText": "{{i18n.upSuccessMessage}}"
+        }
+    }
+}
